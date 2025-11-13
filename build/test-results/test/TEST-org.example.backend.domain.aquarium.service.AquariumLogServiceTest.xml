@@ -1,0 +1,1424 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.example.backend.domain.aquarium.service.AquariumLogServiceTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2025-11-13T07:59:16.886Z" hostname="WONMIN" time="1.127">
+  <properties/>
+  <testcase name="어항 로그 생성 실패 - 존재하지 않는 어항" classname="org.example.backend.domain.aquarium.service.AquariumLogServiceTest" time="0.758"/>
+  <testcase name="어항 로그 수정 성공" classname="org.example.backend.domain.aquarium.service.AquariumLogServiceTest" time="0.037"/>
+  <testcase name="어항 로그 생성 - temperature와 ph가 null일 수 있음" classname="org.example.backend.domain.aquarium.service.AquariumLogServiceTest" time="0.019"/>
+  <testcase name="어항 로그 수정 실패 - 존재하지 않는 어항" classname="org.example.backend.domain.aquarium.service.AquariumLogServiceTest" time="0.025"/>
+  <testcase name="어항 로그 삭제 성공" classname="org.example.backend.domain.aquarium.service.AquariumLogServiceTest" time="0.035"/>
+  <testcase name="어항 로그 삭제 실패 - 존재하지 않는 로그" classname="org.example.backend.domain.aquarium.service.AquariumLogServiceTest" time="0.017"/>
+  <testcase name="어항 로그 생성 성공" classname="org.example.backend.domain.aquarium.service.AquariumLogServiceTest" time="0.02"/>
+  <testcase name="어항 로그 수정 - temperature와 ph를 null로 변경 가능" classname="org.example.backend.domain.aquarium.service.AquariumLogServiceTest" time="0.019"/>
+  <testcase name="어항 로그 목록 조회 - 로그가 없을 때 빈 리스트 반환" classname="org.example.backend.domain.aquarium.service.AquariumLogServiceTest" time="0.135"/>
+  <testcase name="어항 로그 수정 실패 - 존재하지 않는 로그" classname="org.example.backend.domain.aquarium.service.AquariumLogServiceTest" time="0.019"/>
+  <testcase name="어항 로그 목록 조회 성공" classname="org.example.backend.domain.aquarium.service.AquariumLogServiceTest" time="0.028"/>
+  <system-out><![CDATA[16:59:06.236 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [org.example.backend.domain.aquarium.service.AquariumLogServiceTest]: AquariumLogServiceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:59:06.456 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration org.example.backend.BackendApplication for test class org.example.backend.domain.aquarium.service.AquariumLogServiceTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.6)
+
+2025-11-13T16:59:07.113+09:00  INFO 20888 --- [    Test worker] o.e.b.d.a.s.AquariumLogServiceTest       : Starting AquariumLogServiceTest using Java 21.0.7 with PID 20888 (started by dnjsa in C:\wm\fish\backend)
+2025-11-13T16:59:07.116+09:00  INFO 20888 --- [    Test worker] o.e.b.d.a.s.AquariumLogServiceTest       : The following 1 profile is active: "test"
+2025-11-13T16:59:08.480+09:00  INFO 20888 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-11-13T16:59:08.678+09:00  INFO 20888 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 180 ms. Found 15 JPA repository interfaces.
+2025-11-13T16:59:09.649+09:00  INFO 20888 --- [    Test worker] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-11-13T16:59:09.749+09:00  INFO 20888 --- [    Test worker] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.29.Final
+2025-11-13T16:59:09.803+09:00  INFO 20888 --- [    Test worker] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-11-13T16:59:09.903+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration boolean -> org.hibernate.type.BasicTypeReference@ba0018e
+2025-11-13T16:59:09.903+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration boolean -> org.hibernate.type.BasicTypeReference@ba0018e
+2025-11-13T16:59:09.903+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.lang.Boolean -> org.hibernate.type.BasicTypeReference@ba0018e
+2025-11-13T16:59:09.903+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration numeric_boolean -> org.hibernate.type.BasicTypeReference@45311a99
+2025-11-13T16:59:09.903+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration org.hibernate.type.NumericBooleanConverter -> org.hibernate.type.BasicTypeReference@45311a99
+2025-11-13T16:59:09.903+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration true_false -> org.hibernate.type.BasicTypeReference@7037a680
+2025-11-13T16:59:09.903+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration org.hibernate.type.TrueFalseConverter -> org.hibernate.type.BasicTypeReference@7037a680
+2025-11-13T16:59:09.904+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration yes_no -> org.hibernate.type.BasicTypeReference@492c8137
+2025-11-13T16:59:09.904+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration org.hibernate.type.YesNoConverter -> org.hibernate.type.BasicTypeReference@492c8137
+2025-11-13T16:59:09.904+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration byte -> org.hibernate.type.BasicTypeReference@420b55ed
+2025-11-13T16:59:09.904+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration byte -> org.hibernate.type.BasicTypeReference@420b55ed
+2025-11-13T16:59:09.904+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.lang.Byte -> org.hibernate.type.BasicTypeReference@420b55ed
+2025-11-13T16:59:09.904+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration binary -> org.hibernate.type.BasicTypeReference@f237ae7
+2025-11-13T16:59:09.907+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration byte[] -> org.hibernate.type.BasicTypeReference@f237ae7
+2025-11-13T16:59:09.907+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration [B -> org.hibernate.type.BasicTypeReference@f237ae7
+2025-11-13T16:59:09.907+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration binary_wrapper -> org.hibernate.type.BasicTypeReference@42edde25
+2025-11-13T16:59:09.907+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration wrapper-binary -> org.hibernate.type.BasicTypeReference@42edde25
+2025-11-13T16:59:09.908+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration image -> org.hibernate.type.BasicTypeReference@6fe5da76
+2025-11-13T16:59:09.908+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration blob -> org.hibernate.type.BasicTypeReference@77d95e5a
+2025-11-13T16:59:09.908+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.sql.Blob -> org.hibernate.type.BasicTypeReference@77d95e5a
+2025-11-13T16:59:09.908+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration materialized_blob -> org.hibernate.type.BasicTypeReference@6339e604
+2025-11-13T16:59:09.908+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration materialized_blob_wrapper -> org.hibernate.type.BasicTypeReference@4f8900b0
+2025-11-13T16:59:09.908+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration short -> org.hibernate.type.BasicTypeReference@e7e455d
+2025-11-13T16:59:09.910+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration short -> org.hibernate.type.BasicTypeReference@e7e455d
+2025-11-13T16:59:09.910+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.lang.Short -> org.hibernate.type.BasicTypeReference@e7e455d
+2025-11-13T16:59:09.910+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration integer -> org.hibernate.type.BasicTypeReference@33e8e146
+2025-11-13T16:59:09.911+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration int -> org.hibernate.type.BasicTypeReference@33e8e146
+2025-11-13T16:59:09.912+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.lang.Integer -> org.hibernate.type.BasicTypeReference@33e8e146
+2025-11-13T16:59:09.912+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration long -> org.hibernate.type.BasicTypeReference@1f4d38f9
+2025-11-13T16:59:09.912+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration long -> org.hibernate.type.BasicTypeReference@1f4d38f9
+2025-11-13T16:59:09.912+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.lang.Long -> org.hibernate.type.BasicTypeReference@1f4d38f9
+2025-11-13T16:59:09.912+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration float -> org.hibernate.type.BasicTypeReference@18463720
+2025-11-13T16:59:09.912+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration float -> org.hibernate.type.BasicTypeReference@18463720
+2025-11-13T16:59:09.914+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.lang.Float -> org.hibernate.type.BasicTypeReference@18463720
+2025-11-13T16:59:09.914+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration double -> org.hibernate.type.BasicTypeReference@64eeddd8
+2025-11-13T16:59:09.914+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration double -> org.hibernate.type.BasicTypeReference@64eeddd8
+2025-11-13T16:59:09.915+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.lang.Double -> org.hibernate.type.BasicTypeReference@64eeddd8
+2025-11-13T16:59:09.915+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration big_integer -> org.hibernate.type.BasicTypeReference@10f8e2d2
+2025-11-13T16:59:09.915+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.math.BigInteger -> org.hibernate.type.BasicTypeReference@10f8e2d2
+2025-11-13T16:59:09.915+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration big_decimal -> org.hibernate.type.BasicTypeReference@66048ac4
+2025-11-13T16:59:09.917+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.math.BigDecimal -> org.hibernate.type.BasicTypeReference@66048ac4
+2025-11-13T16:59:09.917+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration character -> org.hibernate.type.BasicTypeReference@4f525e13
+2025-11-13T16:59:09.917+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration char -> org.hibernate.type.BasicTypeReference@4f525e13
+2025-11-13T16:59:09.917+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.lang.Character -> org.hibernate.type.BasicTypeReference@4f525e13
+2025-11-13T16:59:09.917+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration character_nchar -> org.hibernate.type.BasicTypeReference@5d404a3c
+2025-11-13T16:59:09.919+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration string -> org.hibernate.type.BasicTypeReference@af9dd34
+2025-11-13T16:59:09.919+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.lang.String -> org.hibernate.type.BasicTypeReference@af9dd34
+2025-11-13T16:59:09.919+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration nstring -> org.hibernate.type.BasicTypeReference@48692405
+2025-11-13T16:59:09.919+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration characters -> org.hibernate.type.BasicTypeReference@151659dd
+2025-11-13T16:59:09.919+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration char[] -> org.hibernate.type.BasicTypeReference@151659dd
+2025-11-13T16:59:09.919+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration [C -> org.hibernate.type.BasicTypeReference@151659dd
+2025-11-13T16:59:09.919+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration wrapper-characters -> org.hibernate.type.BasicTypeReference@4a58e0e9
+2025-11-13T16:59:09.920+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration text -> org.hibernate.type.BasicTypeReference@e8c84eb
+2025-11-13T16:59:09.920+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration ntext -> org.hibernate.type.BasicTypeReference@f44d033
+2025-11-13T16:59:09.920+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration clob -> org.hibernate.type.BasicTypeReference@283bb8b7
+2025-11-13T16:59:09.920+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.sql.Clob -> org.hibernate.type.BasicTypeReference@283bb8b7
+2025-11-13T16:59:09.922+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration nclob -> org.hibernate.type.BasicTypeReference@25e95af1
+2025-11-13T16:59:09.922+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.sql.NClob -> org.hibernate.type.BasicTypeReference@25e95af1
+2025-11-13T16:59:09.922+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration materialized_clob -> org.hibernate.type.BasicTypeReference@4fa8297b
+2025-11-13T16:59:09.922+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration materialized_clob_char_array -> org.hibernate.type.BasicTypeReference@6644bdf5
+2025-11-13T16:59:09.922+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration materialized_clob_character_array -> org.hibernate.type.BasicTypeReference@13cf5f8a
+2025-11-13T16:59:09.923+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration materialized_nclob -> org.hibernate.type.BasicTypeReference@7c9ea1d0
+2025-11-13T16:59:09.923+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration materialized_nclob_character_array -> org.hibernate.type.BasicTypeReference@72f3acc9
+2025-11-13T16:59:09.923+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration materialized_nclob_char_array -> org.hibernate.type.BasicTypeReference@319b1c77
+2025-11-13T16:59:09.923+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration Duration -> org.hibernate.type.BasicTypeReference@584136c1
+2025-11-13T16:59:09.923+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.time.Duration -> org.hibernate.type.BasicTypeReference@584136c1
+2025-11-13T16:59:09.923+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration LocalDateTime -> org.hibernate.type.BasicTypeReference@51d88c38
+2025-11-13T16:59:09.924+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.time.LocalDateTime -> org.hibernate.type.BasicTypeReference@51d88c38
+2025-11-13T16:59:09.924+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration LocalDate -> org.hibernate.type.BasicTypeReference@3ea2f72e
+2025-11-13T16:59:09.924+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.time.LocalDate -> org.hibernate.type.BasicTypeReference@3ea2f72e
+2025-11-13T16:59:09.924+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration LocalTime -> org.hibernate.type.BasicTypeReference@57b33c29
+2025-11-13T16:59:09.925+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.time.LocalTime -> org.hibernate.type.BasicTypeReference@57b33c29
+2025-11-13T16:59:09.925+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration OffsetDateTime -> org.hibernate.type.BasicTypeReference@615ef20
+2025-11-13T16:59:09.926+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.time.OffsetDateTime -> org.hibernate.type.BasicTypeReference@615ef20
+2025-11-13T16:59:09.926+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration OffsetDateTimeWithTimezone -> org.hibernate.type.BasicTypeReference@13390a96
+2025-11-13T16:59:09.926+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration OffsetDateTimeWithoutTimezone -> org.hibernate.type.BasicTypeReference@3a8b9458
+2025-11-13T16:59:09.926+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration OffsetTime -> org.hibernate.type.BasicTypeReference@7497a554
+2025-11-13T16:59:09.926+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.time.OffsetTime -> org.hibernate.type.BasicTypeReference@7497a554
+2025-11-13T16:59:09.927+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration OffsetTimeUtc -> org.hibernate.type.BasicTypeReference@5dd23809
+2025-11-13T16:59:09.927+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration OffsetTimeWithTimezone -> org.hibernate.type.BasicTypeReference@664f49f
+2025-11-13T16:59:09.927+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration OffsetTimeWithoutTimezone -> org.hibernate.type.BasicTypeReference@60ab895f
+2025-11-13T16:59:09.928+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration ZonedDateTime -> org.hibernate.type.BasicTypeReference@295f2d1b
+2025-11-13T16:59:09.928+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.time.ZonedDateTime -> org.hibernate.type.BasicTypeReference@295f2d1b
+2025-11-13T16:59:09.929+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration ZonedDateTimeWithTimezone -> org.hibernate.type.BasicTypeReference@65015a49
+2025-11-13T16:59:09.929+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration ZonedDateTimeWithoutTimezone -> org.hibernate.type.BasicTypeReference@44e08a7a
+2025-11-13T16:59:09.929+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration date -> org.hibernate.type.BasicTypeReference@78bd02c8
+2025-11-13T16:59:09.929+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.sql.Date -> org.hibernate.type.BasicTypeReference@78bd02c8
+2025-11-13T16:59:09.929+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration time -> org.hibernate.type.BasicTypeReference@28dacf31
+2025-11-13T16:59:09.929+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.sql.Time -> org.hibernate.type.BasicTypeReference@28dacf31
+2025-11-13T16:59:09.929+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration timestamp -> org.hibernate.type.BasicTypeReference@47e60b71
+2025-11-13T16:59:09.930+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.sql.Timestamp -> org.hibernate.type.BasicTypeReference@47e60b71
+2025-11-13T16:59:09.930+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.util.Date -> org.hibernate.type.BasicTypeReference@47e60b71
+2025-11-13T16:59:09.930+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration calendar -> org.hibernate.type.BasicTypeReference@795faad
+2025-11-13T16:59:09.930+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.util.Calendar -> org.hibernate.type.BasicTypeReference@795faad
+2025-11-13T16:59:09.930+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.util.GregorianCalendar -> org.hibernate.type.BasicTypeReference@795faad
+2025-11-13T16:59:09.930+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration calendar_date -> org.hibernate.type.BasicTypeReference@17ae13d5
+2025-11-13T16:59:09.930+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration calendar_time -> org.hibernate.type.BasicTypeReference@69f3e556
+2025-11-13T16:59:09.930+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration instant -> org.hibernate.type.BasicTypeReference@1eb9d69a
+2025-11-13T16:59:09.932+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.time.Instant -> org.hibernate.type.BasicTypeReference@1eb9d69a
+2025-11-13T16:59:09.932+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration uuid -> org.hibernate.type.BasicTypeReference@36511772
+2025-11-13T16:59:09.932+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.util.UUID -> org.hibernate.type.BasicTypeReference@36511772
+2025-11-13T16:59:09.932+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration pg-uuid -> org.hibernate.type.BasicTypeReference@36511772
+2025-11-13T16:59:09.932+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration uuid-binary -> org.hibernate.type.BasicTypeReference@51869ad6
+2025-11-13T16:59:09.932+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration uuid-char -> org.hibernate.type.BasicTypeReference@27a90ce5
+2025-11-13T16:59:09.932+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration class -> org.hibernate.type.BasicTypeReference@77f4038c
+2025-11-13T16:59:09.932+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.lang.Class -> org.hibernate.type.BasicTypeReference@77f4038c
+2025-11-13T16:59:09.933+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration currency -> org.hibernate.type.BasicTypeReference@49a06087
+2025-11-13T16:59:09.933+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration Currency -> org.hibernate.type.BasicTypeReference@49a06087
+2025-11-13T16:59:09.933+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.util.Currency -> org.hibernate.type.BasicTypeReference@49a06087
+2025-11-13T16:59:09.933+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration locale -> org.hibernate.type.BasicTypeReference@2c15034f
+2025-11-13T16:59:09.933+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.util.Locale -> org.hibernate.type.BasicTypeReference@2c15034f
+2025-11-13T16:59:09.933+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration serializable -> org.hibernate.type.BasicTypeReference@43b4ec0c
+2025-11-13T16:59:09.935+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.io.Serializable -> org.hibernate.type.BasicTypeReference@43b4ec0c
+2025-11-13T16:59:09.935+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration timezone -> org.hibernate.type.BasicTypeReference@148b6f95
+2025-11-13T16:59:09.936+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.util.TimeZone -> org.hibernate.type.BasicTypeReference@148b6f95
+2025-11-13T16:59:09.937+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration ZoneOffset -> org.hibernate.type.BasicTypeReference@5ee581db
+2025-11-13T16:59:09.937+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.time.ZoneOffset -> org.hibernate.type.BasicTypeReference@5ee581db
+2025-11-13T16:59:09.937+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration url -> org.hibernate.type.BasicTypeReference@5a6efe33
+2025-11-13T16:59:09.937+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.net.URL -> org.hibernate.type.BasicTypeReference@5a6efe33
+2025-11-13T16:59:09.938+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration vector -> org.hibernate.type.BasicTypeReference@3e5ebdfe
+2025-11-13T16:59:09.938+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration float_vector -> org.hibernate.type.BasicTypeReference@71668a67
+2025-11-13T16:59:09.939+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration double_vector -> org.hibernate.type.BasicTypeReference@3ff26c9
+2025-11-13T16:59:09.939+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration byte_vector -> org.hibernate.type.BasicTypeReference@2ecdcfe3
+2025-11-13T16:59:09.939+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration row_version -> org.hibernate.type.BasicTypeReference@65b73689
+2025-11-13T16:59:09.946+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration object -> org.hibernate.type.JavaObjectType@7227926b
+2025-11-13T16:59:09.946+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.lang.Object -> org.hibernate.type.JavaObjectType@7227926b
+2025-11-13T16:59:09.948+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration null -> org.hibernate.type.NullType@8ee03f5
+2025-11-13T16:59:09.949+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration imm_date -> org.hibernate.type.BasicTypeReference@5ad40184
+2025-11-13T16:59:09.949+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration imm_time -> org.hibernate.type.BasicTypeReference@3359c3f6
+2025-11-13T16:59:09.949+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration imm_timestamp -> org.hibernate.type.BasicTypeReference@3d3b272a
+2025-11-13T16:59:09.949+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration imm_calendar -> org.hibernate.type.BasicTypeReference@45b27ad3
+2025-11-13T16:59:09.949+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration imm_calendar_date -> org.hibernate.type.BasicTypeReference@3f908bc0
+2025-11-13T16:59:09.949+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration imm_calendar_time -> org.hibernate.type.BasicTypeReference@422ba9b7
+2025-11-13T16:59:09.949+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration imm_binary -> org.hibernate.type.BasicTypeReference@26cdd4af
+2025-11-13T16:59:09.949+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration imm_serializable -> org.hibernate.type.BasicTypeReference@707f4647
+2025-11-13T16:59:10.235+09:00  INFO 20888 --- [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-11-13T16:59:10.277+09:00  INFO 20888 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-11-13T16:59:10.552+09:00  INFO 20888 --- [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:db_dev user=SA
+2025-11-13T16:59:10.556+09:00  INFO 20888 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-11-13T16:59:10.629+09:00  INFO 20888 --- [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-11-13T16:59:10.644+09:00 DEBUG 20888 --- [    Test worker] o.h.t.d.jdbc.spi.JdbcTypeRegistry        : addDescriptor(NCharTypeDescriptor) replaced previous registration(CharTypeDescriptor)
+2025-11-13T16:59:10.644+09:00 DEBUG 20888 --- [    Test worker] o.h.t.d.jdbc.spi.JdbcTypeRegistry        : addDescriptor(NVarcharTypeDescriptor) replaced previous registration(VarcharTypeDescriptor)
+2025-11-13T16:59:10.646+09:00 DEBUG 20888 --- [    Test worker] o.h.t.d.jdbc.spi.JdbcTypeRegistry        : addDescriptor(LongNVarcharTypeDescriptor) replaced previous registration(LongVarcharTypeDescriptor)
+2025-11-13T16:59:10.650+09:00 DEBUG 20888 --- [    Test worker] o.h.t.d.jdbc.spi.JdbcTypeRegistry        : addDescriptor(NClobTypeDescriptor(DEFAULT)) replaced previous registration(ClobTypeDescriptor(DEFAULT))
+2025-11-13T16:59:10.653+09:00 DEBUG 20888 --- [    Test worker] o.h.t.d.jdbc.spi.JdbcTypeRegistry        : addDescriptor(TimestampUtcDescriptor) replaced previous registration(TimestampUtcDescriptor)
+2025-11-13T16:59:10.658+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration org.hibernate.type.DurationType -> basicType@1(java.time.Duration,3015)
+2025-11-13T16:59:10.658+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration Duration -> basicType@1(java.time.Duration,3015)
+2025-11-13T16:59:10.658+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.type.BasicTypeRegistry     : Adding type registration java.time.Duration -> basicType@1(java.time.Duration,3015)
+2025-11-13T16:59:10.663+09:00 DEBUG 20888 --- [    Test worker] o.h.type.spi.TypeConfiguration$Scope     : Scoping TypeConfiguration [org.hibernate.type.spi.TypeConfiguration@1afa048a] to MetadataBuildingContext [org.hibernate.boot.internal.MetadataBuildingContextRootImpl@293ecff6]
+2025-11-13T16:59:12.325+09:00  INFO 20888 --- [    Test worker] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-11-13T16:59:12.326+09:00 DEBUG 20888 --- [    Test worker] o.h.type.spi.TypeConfiguration$Scope     : Scoping TypeConfiguration [org.hibernate.type.spi.TypeConfiguration@1afa048a] to SessionFactoryImplementor [org.hibernate.internal.SessionFactoryImpl@3299e315]
+2025-11-13T16:59:12.347+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    drop table if exists aquarium cascade 
+Hibernate: 
+    drop table if exists aquarium cascade 
+2025-11-13T16:59:12.351+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    drop table if exists aquarium_log cascade 
+Hibernate: 
+    drop table if exists aquarium_log cascade 
+2025-11-13T16:59:12.351+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    drop table if exists fish cascade 
+Hibernate: 
+    drop table if exists fish cascade 
+2025-11-13T16:59:12.353+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    drop table if exists fish_log cascade 
+Hibernate: 
+    drop table if exists fish_log cascade 
+2025-11-13T16:59:12.353+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    drop table if exists follow cascade 
+Hibernate: 
+    drop table if exists follow cascade 
+2025-11-13T16:59:12.353+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    drop table if exists likes cascade 
+Hibernate: 
+    drop table if exists likes cascade 
+2025-11-13T16:59:12.353+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    drop table if exists member cascade 
+Hibernate: 
+    drop table if exists member cascade 
+2025-11-13T16:59:12.353+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    drop table if exists point_log cascade 
+Hibernate: 
+    drop table if exists point_log cascade 
+2025-11-13T16:59:12.354+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    drop table if exists post cascade 
+Hibernate: 
+    drop table if exists post cascade 
+2025-11-13T16:59:12.354+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    drop table if exists post_comment cascade 
+Hibernate: 
+    drop table if exists post_comment cascade 
+2025-11-13T16:59:12.354+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    drop table if exists post_image cascade 
+Hibernate: 
+    drop table if exists post_image cascade 
+2025-11-13T16:59:12.356+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    drop table if exists trade cascade 
+Hibernate: 
+    drop table if exists trade cascade 
+2025-11-13T16:59:12.356+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    drop table if exists trade_chat_message cascade 
+Hibernate: 
+    drop table if exists trade_chat_message cascade 
+2025-11-13T16:59:12.358+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    drop table if exists trade_chat_room cascade 
+Hibernate: 
+    drop table if exists trade_chat_room cascade 
+2025-11-13T16:59:12.358+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    drop table if exists trade_comment cascade 
+Hibernate: 
+    drop table if exists trade_comment cascade 
+2025-11-13T16:59:12.359+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    drop table if exists trade_image cascade 
+Hibernate: 
+    drop table if exists trade_image cascade 
+2025-11-13T16:59:12.366+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    create table aquarium (
+        cycle_date int default 0,
+        owned_aquarium boolean not null,
+        create_date timestamp(6),
+        id bigint generated by default as identity,
+        last_date timestamp(6),
+        member_id bigint,
+        modify_date timestamp(6),
+        next_date timestamp(6),
+        name varchar(50),
+        primary key (id)
+    )
+Hibernate: 
+    create table aquarium (
+        cycle_date int default 0,
+        owned_aquarium boolean not null,
+        create_date timestamp(6),
+        id bigint generated by default as identity,
+        last_date timestamp(6),
+        member_id bigint,
+        modify_date timestamp(6),
+        next_date timestamp(6),
+        name varchar(50),
+        primary key (id)
+    )
+2025-11-13T16:59:12.384+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    create table aquarium_log (
+        ph float(53),
+        temperature float(53),
+        aquarium_id bigint not null,
+        log_date timestamp(6) not null,
+        log_id bigint generated by default as identity,
+        primary key (log_id)
+    )
+Hibernate: 
+    create table aquarium_log (
+        ph float(53),
+        temperature float(53),
+        aquarium_id bigint not null,
+        log_date timestamp(6) not null,
+        log_id bigint generated by default as identity,
+        primary key (log_id)
+    )
+2025-11-13T16:59:12.387+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    create table fish (
+        aquarium_id bigint,
+        create_date timestamp(6),
+        id bigint generated by default as identity,
+        modify_date timestamp(6),
+        name varchar(50),
+        species varchar(50),
+        primary key (id)
+    )
+Hibernate: 
+    create table fish (
+        aquarium_id bigint,
+        create_date timestamp(6),
+        id bigint generated by default as identity,
+        modify_date timestamp(6),
+        name varchar(50),
+        species varchar(50),
+        primary key (id)
+    )
+2025-11-13T16:59:12.389+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    create table fish_log (
+        fish_id bigint not null,
+        log_date timestamp(6) not null,
+        log_id bigint generated by default as identity,
+        status varchar(255) not null,
+        primary key (log_id)
+    )
+Hibernate: 
+    create table fish_log (
+        fish_id bigint not null,
+        log_date timestamp(6) not null,
+        log_id bigint generated by default as identity,
+        status varchar(255) not null,
+        primary key (log_id)
+    )
+2025-11-13T16:59:12.390+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    create table follow (
+        followee_id bigint,
+        follower_id bigint,
+        id bigint generated by default as identity,
+        primary key (id),
+        unique (follower_id, followee_id)
+    )
+Hibernate: 
+    create table follow (
+        followee_id bigint,
+        follower_id bigint,
+        id bigint generated by default as identity,
+        primary key (id),
+        unique (follower_id, followee_id)
+    )
+2025-11-13T16:59:12.396+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    create table likes (
+        create_date timestamp(6),
+        id bigint generated by default as identity,
+        modify_date timestamp(6),
+        post_id bigint not null,
+        user_id bigint not null,
+        primary key (id),
+        unique (post_id, user_id)
+    )
+Hibernate: 
+    create table likes (
+        create_date timestamp(6),
+        id bigint generated by default as identity,
+        modify_date timestamp(6),
+        post_id bigint not null,
+        user_id bigint not null,
+        primary key (id),
+        unique (post_id, user_id)
+    )
+2025-11-13T16:59:12.399+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    create table member (
+        trade_score integer,
+        create_date timestamp(6),
+        member_id bigint generated by default as identity,
+        points bigint not null,
+        nickname varchar(50) unique,
+        email varchar(100) not null unique,
+        profile_image varchar(500),
+        password varchar(255) not null,
+        primary key (member_id)
+    )
+Hibernate: 
+    create table member (
+        trade_score integer,
+        create_date timestamp(6),
+        member_id bigint generated by default as identity,
+        points bigint not null,
+        nickname varchar(50) unique,
+        email varchar(100) not null unique,
+        profile_image varchar(500),
+        password varchar(255) not null,
+        primary key (member_id)
+    )
+2025-11-13T16:59:12.403+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    create table point_log (
+        after_point bigint not null,
+        create_date timestamp(6) not null,
+        log_id bigint generated by default as identity,
+        member_id bigint not null,
+        points bigint not null,
+        type enum ('CHARGE','PURCHASE','SALE') not null,
+        primary key (log_id)
+    )
+Hibernate: 
+    create table point_log (
+        after_point bigint not null,
+        create_date timestamp(6) not null,
+        log_id bigint generated by default as identity,
+        member_id bigint not null,
+        points bigint not null,
+        type enum ('CHARGE','PURCHASE','SALE') not null,
+        primary key (log_id)
+    )
+2025-11-13T16:59:12.408+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    create table post (
+        like_count integer not null,
+        author_member_id bigint,
+        create_date timestamp(6),
+        id bigint generated by default as identity,
+        modify_date timestamp(6),
+        category varchar(255),
+        content varchar(255) not null,
+        title varchar(255) not null,
+        board_type enum ('QUESTION','SHOWOFF') not null,
+        displaying enum ('PRIVATE','PUBLIC') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table post (
+        like_count integer not null,
+        author_member_id bigint,
+        create_date timestamp(6),
+        id bigint generated by default as identity,
+        modify_date timestamp(6),
+        category varchar(255),
+        content varchar(255) not null,
+        title varchar(255) not null,
+        board_type enum ('QUESTION','SHOWOFF') not null,
+        displaying enum ('PRIVATE','PUBLIC') not null,
+        primary key (id)
+    )
+2025-11-13T16:59:12.411+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    create table post_comment (
+        create_date timestamp(6),
+        id bigint generated by default as identity,
+        member_id bigint not null,
+        modify_date timestamp(6),
+        post_id bigint not null,
+        content varchar(255) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table post_comment (
+        create_date timestamp(6),
+        id bigint generated by default as identity,
+        member_id bigint not null,
+        modify_date timestamp(6),
+        post_id bigint not null,
+        content varchar(255) not null,
+        primary key (id)
+    )
+2025-11-13T16:59:12.417+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    create table post_image (
+        create_date timestamp(6),
+        id bigint generated by default as identity,
+        modify_date timestamp(6),
+        post_id bigint,
+        image_url varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table post_image (
+        create_date timestamp(6),
+        id bigint generated by default as identity,
+        modify_date timestamp(6),
+        post_id bigint,
+        image_url varchar(255),
+        primary key (id)
+    )
+2025-11-13T16:59:12.420+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    create table trade (
+        create_date timestamp(6),
+        member_id bigint,
+        price bigint not null,
+        trade_id bigint generated by default as identity,
+        category varchar(20),
+        title varchar(50) not null,
+        description varchar(255) not null,
+        board_type enum ('FISH','SECONDHAND') not null,
+        status enum ('CANCELLED','COMPLETED','SELLING') not null,
+        primary key (trade_id)
+    )
+Hibernate: 
+    create table trade (
+        create_date timestamp(6),
+        member_id bigint,
+        price bigint not null,
+        trade_id bigint generated by default as identity,
+        category varchar(20),
+        title varchar(50) not null,
+        description varchar(255) not null,
+        board_type enum ('FISH','SECONDHAND') not null,
+        status enum ('CANCELLED','COMPLETED','SELLING') not null,
+        primary key (trade_id)
+    )
+2025-11-13T16:59:12.422+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    create table trade_chat_message (
+        message_id bigint generated by default as identity,
+        room_id bigint not null,
+        send_date timestamp(6) not null,
+        sender_id bigint not null,
+        content varchar(255) not null,
+        primary key (message_id)
+    )
+Hibernate: 
+    create table trade_chat_message (
+        message_id bigint generated by default as identity,
+        room_id bigint not null,
+        send_date timestamp(6) not null,
+        sender_id bigint not null,
+        content varchar(255) not null,
+        primary key (message_id)
+    )
+2025-11-13T16:59:12.424+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    create table trade_chat_room (
+        buyer_id bigint not null,
+        chat_id bigint generated by default as identity,
+        create_date timestamp(6),
+        seller_id bigint not null,
+        trade_id bigint not null,
+        status enum ('CLOSED','ONGOING'),
+        primary key (chat_id)
+    )
+Hibernate: 
+    create table trade_chat_room (
+        buyer_id bigint not null,
+        chat_id bigint generated by default as identity,
+        create_date timestamp(6),
+        seller_id bigint not null,
+        trade_id bigint not null,
+        status enum ('CLOSED','ONGOING'),
+        primary key (chat_id)
+    )
+2025-11-13T16:59:12.428+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    create table trade_comment (
+        comment_id bigint generated by default as identity,
+        create_date timestamp(6),
+        member_id bigint,
+        trade_id bigint not null,
+        content varchar(255) not null,
+        primary key (comment_id)
+    )
+Hibernate: 
+    create table trade_comment (
+        comment_id bigint generated by default as identity,
+        create_date timestamp(6),
+        member_id bigint,
+        trade_id bigint not null,
+        content varchar(255) not null,
+        primary key (comment_id)
+    )
+2025-11-13T16:59:12.429+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    create table trade_image (
+        image_id bigint generated by default as identity,
+        trade_id bigint,
+        image varchar(500) not null,
+        primary key (image_id)
+    )
+Hibernate: 
+    create table trade_image (
+        image_id bigint generated by default as identity,
+        trade_id bigint,
+        image varchar(500) not null,
+        primary key (image_id)
+    )
+2025-11-13T16:59:12.433+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    create index idx_board_type_create_date 
+       on trade (board_type, create_date)
+Hibernate: 
+    create index idx_board_type_create_date 
+       on trade (board_type, create_date)
+2025-11-13T16:59:12.435+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    create index idx_board_type_status 
+       on trade (board_type, status)
+Hibernate: 
+    create index idx_board_type_status 
+       on trade (board_type, status)
+2025-11-13T16:59:12.437+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    create index idx_board_type_price 
+       on trade (board_type, price)
+Hibernate: 
+    create index idx_board_type_price 
+       on trade (board_type, price)
+2025-11-13T16:59:12.438+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    create index idx_member_board_type 
+       on trade (member_id, board_type)
+Hibernate: 
+    create index idx_member_board_type 
+       on trade (member_id, board_type)
+2025-11-13T16:59:12.439+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists aquarium 
+       add constraint FKeklxqvvairydmnukfai045rny 
+       foreign key (member_id) 
+       references member
+Hibernate: 
+    alter table if exists aquarium 
+       add constraint FKeklxqvvairydmnukfai045rny 
+       foreign key (member_id) 
+       references member
+2025-11-13T16:59:12.456+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists aquarium_log 
+       add constraint FK8w9uu82ggx4illogvc49ry4vb 
+       foreign key (aquarium_id) 
+       references aquarium
+Hibernate: 
+    alter table if exists aquarium_log 
+       add constraint FK8w9uu82ggx4illogvc49ry4vb 
+       foreign key (aquarium_id) 
+       references aquarium
+2025-11-13T16:59:12.459+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists fish 
+       add constraint FKr0jqgukf12ipojaqhvg41j0hh 
+       foreign key (aquarium_id) 
+       references aquarium
+Hibernate: 
+    alter table if exists fish 
+       add constraint FKr0jqgukf12ipojaqhvg41j0hh 
+       foreign key (aquarium_id) 
+       references aquarium
+2025-11-13T16:59:12.460+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists fish_log 
+       add constraint FK4byhjrmws2pgwlsdcmbivcay5 
+       foreign key (fish_id) 
+       references fish
+Hibernate: 
+    alter table if exists fish_log 
+       add constraint FK4byhjrmws2pgwlsdcmbivcay5 
+       foreign key (fish_id) 
+       references fish
+2025-11-13T16:59:12.462+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists follow 
+       add constraint FK9t49cux0sxqh5usjf96sm03uv 
+       foreign key (followee_id) 
+       references member
+Hibernate: 
+    alter table if exists follow 
+       add constraint FK9t49cux0sxqh5usjf96sm03uv 
+       foreign key (followee_id) 
+       references member
+2025-11-13T16:59:12.465+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists follow 
+       add constraint FKtps7gpodlrhxlji90u6r3mlng 
+       foreign key (follower_id) 
+       references member
+Hibernate: 
+    alter table if exists follow 
+       add constraint FKtps7gpodlrhxlji90u6r3mlng 
+       foreign key (follower_id) 
+       references member
+2025-11-13T16:59:12.467+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists likes 
+       add constraint FK4gulf07s0npo7bsy7d8grm84g 
+       foreign key (user_id) 
+       references member
+Hibernate: 
+    alter table if exists likes 
+       add constraint FK4gulf07s0npo7bsy7d8grm84g 
+       foreign key (user_id) 
+       references member
+2025-11-13T16:59:12.469+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists likes 
+       add constraint FKowd6f4s7x9f3w50pvlo6x3b41 
+       foreign key (post_id) 
+       references post
+Hibernate: 
+    alter table if exists likes 
+       add constraint FKowd6f4s7x9f3w50pvlo6x3b41 
+       foreign key (post_id) 
+       references post
+2025-11-13T16:59:12.471+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists point_log 
+       add constraint FKpc5s54gy4e1gcvel1ymljexv 
+       foreign key (member_id) 
+       references member
+Hibernate: 
+    alter table if exists point_log 
+       add constraint FKpc5s54gy4e1gcvel1ymljexv 
+       foreign key (member_id) 
+       references member
+2025-11-13T16:59:12.474+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists post 
+       add constraint FKnmkvwr50iw7wgbcg4d2lwty1y 
+       foreign key (author_member_id) 
+       references member
+Hibernate: 
+    alter table if exists post 
+       add constraint FKnmkvwr50iw7wgbcg4d2lwty1y 
+       foreign key (author_member_id) 
+       references member
+2025-11-13T16:59:12.477+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists post_comment 
+       add constraint FKmboa7oymb913tsn3k1t3i208v 
+       foreign key (member_id) 
+       references member
+Hibernate: 
+    alter table if exists post_comment 
+       add constraint FKmboa7oymb913tsn3k1t3i208v 
+       foreign key (member_id) 
+       references member
+2025-11-13T16:59:12.479+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists post_comment 
+       add constraint FKna4y825fdc5hw8aow65ijexm0 
+       foreign key (post_id) 
+       references post
+Hibernate: 
+    alter table if exists post_comment 
+       add constraint FKna4y825fdc5hw8aow65ijexm0 
+       foreign key (post_id) 
+       references post
+2025-11-13T16:59:12.483+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists post_image 
+       add constraint FKsip7qv57jw2fw50g97t16nrjr 
+       foreign key (post_id) 
+       references post
+Hibernate: 
+    alter table if exists post_image 
+       add constraint FKsip7qv57jw2fw50g97t16nrjr 
+       foreign key (post_id) 
+       references post
+2025-11-13T16:59:12.485+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists trade 
+       add constraint FK81wfg93lq5ss4he99pa7utsbf 
+       foreign key (member_id) 
+       references member
+Hibernate: 
+    alter table if exists trade 
+       add constraint FK81wfg93lq5ss4he99pa7utsbf 
+       foreign key (member_id) 
+       references member
+2025-11-13T16:59:12.489+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists trade_chat_message 
+       add constraint FKecu091bk8i6vp84x8hxjoc632 
+       foreign key (room_id) 
+       references trade_chat_room
+Hibernate: 
+    alter table if exists trade_chat_message 
+       add constraint FKecu091bk8i6vp84x8hxjoc632 
+       foreign key (room_id) 
+       references trade_chat_room
+2025-11-13T16:59:12.493+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists trade_chat_message 
+       add constraint FK7gf1otbrnwxn52rs3jhb92wpx 
+       foreign key (sender_id) 
+       references member
+Hibernate: 
+    alter table if exists trade_chat_message 
+       add constraint FK7gf1otbrnwxn52rs3jhb92wpx 
+       foreign key (sender_id) 
+       references member
+2025-11-13T16:59:12.496+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists trade_chat_room 
+       add constraint FKe5neq98bt2tdloaoaka3h0aqb 
+       foreign key (buyer_id) 
+       references member
+Hibernate: 
+    alter table if exists trade_chat_room 
+       add constraint FKe5neq98bt2tdloaoaka3h0aqb 
+       foreign key (buyer_id) 
+       references member
+2025-11-13T16:59:12.500+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists trade_chat_room 
+       add constraint FKjpvj35tgcu6apj8dkxl9t55rf 
+       foreign key (seller_id) 
+       references member
+Hibernate: 
+    alter table if exists trade_chat_room 
+       add constraint FKjpvj35tgcu6apj8dkxl9t55rf 
+       foreign key (seller_id) 
+       references member
+2025-11-13T16:59:12.503+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists trade_chat_room 
+       add constraint FK94a5fi7isjfcrrb1otaq90fnd 
+       foreign key (trade_id) 
+       references trade
+Hibernate: 
+    alter table if exists trade_chat_room 
+       add constraint FK94a5fi7isjfcrrb1otaq90fnd 
+       foreign key (trade_id) 
+       references trade
+2025-11-13T16:59:12.506+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists trade_comment 
+       add constraint FK2w9iuspidpsd9vq9ceuj3dykf 
+       foreign key (member_id) 
+       references member
+Hibernate: 
+    alter table if exists trade_comment 
+       add constraint FK2w9iuspidpsd9vq9ceuj3dykf 
+       foreign key (member_id) 
+       references member
+2025-11-13T16:59:12.509+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists trade_comment 
+       add constraint FKohbb7qmobmnjaqs4gmcu84pji 
+       foreign key (trade_id) 
+       references trade
+Hibernate: 
+    alter table if exists trade_comment 
+       add constraint FKohbb7qmobmnjaqs4gmcu84pji 
+       foreign key (trade_id) 
+       references trade
+2025-11-13T16:59:12.512+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists trade_image 
+       add constraint FKjgn3ynktjwwi6p9tc70livfl 
+       foreign key (trade_id) 
+       references trade
+Hibernate: 
+    alter table if exists trade_image 
+       add constraint FKjgn3ynktjwwi6p9tc70livfl 
+       foreign key (trade_id) 
+       references trade
+2025-11-13T16:59:12.526+09:00 TRACE 20888 --- [    Test worker] o.h.type.spi.TypeConfiguration$Scope     : Handling #sessionFactoryCreated from [org.hibernate.internal.SessionFactoryImpl@3299e315] for TypeConfiguration
+2025-11-13T16:59:12.527+09:00  INFO 20888 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-11-13T16:59:12.842+09:00  INFO 20888 --- [    Test worker] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-11-13T16:59:15.866+09:00  WARN 20888 --- [    Test worker] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-11-13T16:59:16.222+09:00  WARN 20888 --- [    Test worker] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: d05c6e11-ac66-49d4-b56e-60e5bd4d8e11
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-11-13T16:59:16.232+09:00  INFO 20888 --- [    Test worker] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-11-13T16:59:16.849+09:00  INFO 20888 --- [    Test worker] o.s.m.s.b.SimpleBrokerMessageHandler     : Starting...
+2025-11-13T16:59:16.849+09:00  INFO 20888 --- [    Test worker] o.s.m.s.b.SimpleBrokerMessageHandler     : BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@793c5b1a]]
+2025-11-13T16:59:16.850+09:00  INFO 20888 --- [    Test worker] o.s.m.s.b.SimpleBrokerMessageHandler     : Started.
+2025-11-13T16:59:16.873+09:00  INFO 20888 --- [    Test worker] o.e.b.d.a.s.AquariumLogServiceTest       : Started AquariumLogServiceTest in 10.228 seconds (process running for 11.99)
+2025-11-13T16:59:17.441+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        member
+        (create_date, email, nickname, password, points, profile_image, trade_score, member_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        member
+        (create_date, email, nickname, password, points, profile_image, trade_score, member_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2025-11-13T16:59:17.536+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        aquarium
+        (create_date, cycle_date, last_date, member_id, modify_date, name, next_date, owned_aquarium, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        aquarium
+        (create_date, cycle_date, last_date, member_id, modify_date, name, next_date, owned_aquarium, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, default)
+2025-11-13T16:59:17.600+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    select
+        a1_0.id,
+        a1_0.create_date,
+        a1_0.cycle_date,
+        a1_0.last_date,
+        a1_0.member_id,
+        a1_0.modify_date,
+        a1_0.name,
+        a1_0.next_date,
+        a1_0.owned_aquarium 
+    from
+        aquarium a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.create_date,
+        a1_0.cycle_date,
+        a1_0.last_date,
+        a1_0.member_id,
+        a1_0.modify_date,
+        a1_0.name,
+        a1_0.next_date,
+        a1_0.owned_aquarium 
+    from
+        aquarium a1_0 
+    where
+        a1_0.id=?
+2025-11-13T16:59:17.652+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        member
+        (create_date, email, nickname, password, points, profile_image, trade_score, member_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        member
+        (create_date, email, nickname, password, points, profile_image, trade_score, member_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2025-11-13T16:59:17.656+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        aquarium
+        (create_date, cycle_date, last_date, member_id, modify_date, name, next_date, owned_aquarium, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        aquarium
+        (create_date, cycle_date, last_date, member_id, modify_date, name, next_date, owned_aquarium, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, default)
+2025-11-13T16:59:17.661+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        aquarium_log
+        (aquarium_id, log_date, ph, temperature, log_id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        aquarium_log
+        (aquarium_id, log_date, ph, temperature, log_id) 
+    values
+        (?, ?, ?, ?, default)
+2025-11-13T16:59:17.692+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        member
+        (create_date, email, nickname, password, points, profile_image, trade_score, member_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        member
+        (create_date, email, nickname, password, points, profile_image, trade_score, member_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2025-11-13T16:59:17.696+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        aquarium
+        (create_date, cycle_date, last_date, member_id, modify_date, name, next_date, owned_aquarium, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        aquarium
+        (create_date, cycle_date, last_date, member_id, modify_date, name, next_date, owned_aquarium, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, default)
+2025-11-13T16:59:17.699+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        aquarium_log
+        (aquarium_id, log_date, ph, temperature, log_id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        aquarium_log
+        (aquarium_id, log_date, ph, temperature, log_id) 
+    values
+        (?, ?, ?, ?, default)
+2025-11-13T16:59:17.712+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        member
+        (create_date, email, nickname, password, points, profile_image, trade_score, member_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        member
+        (create_date, email, nickname, password, points, profile_image, trade_score, member_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2025-11-13T16:59:17.714+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        aquarium
+        (create_date, cycle_date, last_date, member_id, modify_date, name, next_date, owned_aquarium, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        aquarium
+        (create_date, cycle_date, last_date, member_id, modify_date, name, next_date, owned_aquarium, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, default)
+2025-11-13T16:59:17.720+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        aquarium_log
+        (aquarium_id, log_date, ph, temperature, log_id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        aquarium_log
+        (aquarium_id, log_date, ph, temperature, log_id) 
+    values
+        (?, ?, ?, ?, default)
+2025-11-13T16:59:17.724+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    select
+        a1_0.id,
+        a1_0.create_date,
+        a1_0.cycle_date,
+        a1_0.last_date,
+        a1_0.member_id,
+        a1_0.modify_date,
+        a1_0.name,
+        a1_0.next_date,
+        a1_0.owned_aquarium 
+    from
+        aquarium a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.create_date,
+        a1_0.cycle_date,
+        a1_0.last_date,
+        a1_0.member_id,
+        a1_0.modify_date,
+        a1_0.name,
+        a1_0.next_date,
+        a1_0.owned_aquarium 
+    from
+        aquarium a1_0 
+    where
+        a1_0.id=?
+2025-11-13T16:59:17.739+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        member
+        (create_date, email, nickname, password, points, profile_image, trade_score, member_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        member
+        (create_date, email, nickname, password, points, profile_image, trade_score, member_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2025-11-13T16:59:17.743+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        aquarium
+        (create_date, cycle_date, last_date, member_id, modify_date, name, next_date, owned_aquarium, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        aquarium
+        (create_date, cycle_date, last_date, member_id, modify_date, name, next_date, owned_aquarium, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, default)
+2025-11-13T16:59:17.744+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        aquarium_log
+        (aquarium_id, log_date, ph, temperature, log_id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        aquarium_log
+        (aquarium_id, log_date, ph, temperature, log_id) 
+    values
+        (?, ?, ?, ?, default)
+2025-11-13T16:59:17.773+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        member
+        (create_date, email, nickname, password, points, profile_image, trade_score, member_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        member
+        (create_date, email, nickname, password, points, profile_image, trade_score, member_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2025-11-13T16:59:17.776+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        aquarium
+        (create_date, cycle_date, last_date, member_id, modify_date, name, next_date, owned_aquarium, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        aquarium
+        (create_date, cycle_date, last_date, member_id, modify_date, name, next_date, owned_aquarium, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, default)
+2025-11-13T16:59:17.779+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    select
+        al1_0.log_id,
+        al1_0.aquarium_id,
+        al1_0.log_date,
+        al1_0.ph,
+        al1_0.temperature 
+    from
+        aquarium_log al1_0 
+    where
+        al1_0.log_id=?
+Hibernate: 
+    select
+        al1_0.log_id,
+        al1_0.aquarium_id,
+        al1_0.log_date,
+        al1_0.ph,
+        al1_0.temperature 
+    from
+        aquarium_log al1_0 
+    where
+        al1_0.log_id=?
+2025-11-13T16:59:17.793+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        member
+        (create_date, email, nickname, password, points, profile_image, trade_score, member_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        member
+        (create_date, email, nickname, password, points, profile_image, trade_score, member_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2025-11-13T16:59:17.796+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        aquarium
+        (create_date, cycle_date, last_date, member_id, modify_date, name, next_date, owned_aquarium, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        aquarium
+        (create_date, cycle_date, last_date, member_id, modify_date, name, next_date, owned_aquarium, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, default)
+2025-11-13T16:59:17.799+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        aquarium_log
+        (aquarium_id, log_date, ph, temperature, log_id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        aquarium_log
+        (aquarium_id, log_date, ph, temperature, log_id) 
+    values
+        (?, ?, ?, ?, default)
+2025-11-13T16:59:17.815+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        member
+        (create_date, email, nickname, password, points, profile_image, trade_score, member_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        member
+        (create_date, email, nickname, password, points, profile_image, trade_score, member_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2025-11-13T16:59:17.819+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        aquarium
+        (create_date, cycle_date, last_date, member_id, modify_date, name, next_date, owned_aquarium, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        aquarium
+        (create_date, cycle_date, last_date, member_id, modify_date, name, next_date, owned_aquarium, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, default)
+2025-11-13T16:59:17.823+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        aquarium_log
+        (aquarium_id, log_date, ph, temperature, log_id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        aquarium_log
+        (aquarium_id, log_date, ph, temperature, log_id) 
+    values
+        (?, ?, ?, ?, default)
+2025-11-13T16:59:17.833+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        member
+        (create_date, email, nickname, password, points, profile_image, trade_score, member_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        member
+        (create_date, email, nickname, password, points, profile_image, trade_score, member_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2025-11-13T16:59:17.836+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        aquarium
+        (create_date, cycle_date, last_date, member_id, modify_date, name, next_date, owned_aquarium, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        aquarium
+        (create_date, cycle_date, last_date, member_id, modify_date, name, next_date, owned_aquarium, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, default)
+2025-11-13T16:59:17.936+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    select
+        al1_0.log_id,
+        al1_0.aquarium_id,
+        al1_0.log_date,
+        al1_0.ph,
+        al1_0.temperature 
+    from
+        aquarium_log al1_0 
+    left join
+        aquarium a1_0 
+            on a1_0.id=al1_0.aquarium_id 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        al1_0.log_id,
+        al1_0.aquarium_id,
+        al1_0.log_date,
+        al1_0.ph,
+        al1_0.temperature 
+    from
+        aquarium_log al1_0 
+    left join
+        aquarium a1_0 
+            on a1_0.id=al1_0.aquarium_id 
+    where
+        a1_0.id=?
+2025-11-13T16:59:17.971+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        member
+        (create_date, email, nickname, password, points, profile_image, trade_score, member_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        member
+        (create_date, email, nickname, password, points, profile_image, trade_score, member_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2025-11-13T16:59:17.973+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        aquarium
+        (create_date, cycle_date, last_date, member_id, modify_date, name, next_date, owned_aquarium, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        aquarium
+        (create_date, cycle_date, last_date, member_id, modify_date, name, next_date, owned_aquarium, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, default)
+2025-11-13T16:59:17.977+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    select
+        al1_0.log_id,
+        al1_0.aquarium_id,
+        al1_0.log_date,
+        al1_0.ph,
+        al1_0.temperature 
+    from
+        aquarium_log al1_0 
+    where
+        al1_0.log_id=?
+Hibernate: 
+    select
+        al1_0.log_id,
+        al1_0.aquarium_id,
+        al1_0.log_date,
+        al1_0.ph,
+        al1_0.temperature 
+    from
+        aquarium_log al1_0 
+    where
+        al1_0.log_id=?
+2025-11-13T16:59:17.990+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        member
+        (create_date, email, nickname, password, points, profile_image, trade_score, member_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        member
+        (create_date, email, nickname, password, points, profile_image, trade_score, member_id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2025-11-13T16:59:17.993+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        aquarium
+        (create_date, cycle_date, last_date, member_id, modify_date, name, next_date, owned_aquarium, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        aquarium
+        (create_date, cycle_date, last_date, member_id, modify_date, name, next_date, owned_aquarium, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, default)
+2025-11-13T16:59:17.996+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        aquarium_log
+        (aquarium_id, log_date, ph, temperature, log_id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        aquarium_log
+        (aquarium_id, log_date, ph, temperature, log_id) 
+    values
+        (?, ?, ?, ?, default)
+2025-11-13T16:59:17.998+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    insert 
+    into
+        aquarium_log
+        (aquarium_id, log_date, ph, temperature, log_id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        aquarium_log
+        (aquarium_id, log_date, ph, temperature, log_id) 
+    values
+        (?, ?, ?, ?, default)
+2025-11-13T16:59:18.003+09:00 DEBUG 20888 --- [    Test worker] org.hibernate.SQL                        : 
+    select
+        al1_0.log_id,
+        al1_0.aquarium_id,
+        al1_0.log_date,
+        al1_0.ph,
+        al1_0.temperature 
+    from
+        aquarium_log al1_0 
+    left join
+        aquarium a1_0 
+            on a1_0.id=al1_0.aquarium_id 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        al1_0.log_id,
+        al1_0.aquarium_id,
+        al1_0.log_date,
+        al1_0.ph,
+        al1_0.temperature 
+    from
+        aquarium_log al1_0 
+    left join
+        aquarium a1_0 
+            on a1_0.id=al1_0.aquarium_id 
+    where
+        a1_0.id=?
+]]></system-out>
+  <system-err><![CDATA[Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\dnjsa\.gradle\caches\modules-2\files-2.1\net.bytebuddy\byte-buddy-agent\1.17.7\fbf3d6d649ed37fc9e9c59480a05be0a26e3c2da\byte-buddy-agent-1.17.7.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>
